@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrancyDigitalHouse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Open+Sans:wght@400;600&display=swap">
+<style>
+  /* Layout: brand-book rhythm. Cover block with warm bokeh, then rows with a narrow label column (number + short note) and a wide content column. */
+  :root {
+    --bg: #FDF1E8;
+    --surface: #FFFAF6;
+    --ink: #1A365D;
+    --text: #33415A;
+    --muted: #5B6B85;
+    --line: #EBD9C9;
+    --accent: #1A365D;
+    --accent-ink: #F7FAFC;
+    --accent-text: #1A365D;
+    --mark: #F3C48F;
+    --tint1: #F1DFD0;
+    --tint2: #E8CDD0;
+    --good: #1E7A4F;
+    --font-display: "Libre Baskerville", Baskerville, Georgia, "Times New Roman", serif;
+    --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101C32; --surface: #172640; --ink: #F6EBDD; --text: #DCE3EE; --muted: #A9B6CC;
+      --line: #2B3C5C; --accent: #F3C48F; --accent-ink: #1A2236; --accent-text: #F3C48F;
+      --mark: #F3C48F; --tint1: #3A2F2D; --tint2: #3A2B36; --good: #5FD39A;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101C32; --surface: #172640; --ink: #F6EBDD; --text: #DCE3EE; --muted: #A9B6CC;
+    --line: #2B3C5C; --accent: #F3C48F; --accent-ink: #1A2236; --accent-text: #F3C48F;
+    --mark: #F3C48F; --tint1: #3A2F2D; --tint2: #3A2B36; --good: #5FD39A;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--ink); font-weight: 700; line-height: 1.25; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+
+  /* top bar */
+  header.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+  .brand svg { width: 32px; height: 32px; flex: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 0.9rem; }
+  nav a { text-decoration: none; color: var(--muted); padding-block: 4px; }
+  nav a:hover { color: var(--ink); }
+
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 12px 24px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); border: 1.5px solid var(--accent); transition: transform .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.small { padding: 9px 18px; font-size: 0.88rem; }
+
+  /* cover */
+  .cover { position: relative; overflow: hidden; border-radius: 22px; min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 64px clamp(20px, 5vw, 56px); color: #FFFFFF;
+    background:
+      radial-gradient(circle at 14% 24%, rgba(243,196,143,.50), transparent 13%),
+      radial-gradient(circle at 30% 70%, rgba(243,196,143,.30), transparent 10%),
+      radial-gradient(circle at 74% 18%, rgba(255,226,180,.42), transparent 12%),
+      radial-gradient(circle at 88% 62%, rgba(243,196,143,.34), transparent 15%),
+      radial-gradient(circle at 56% 86%, rgba(232,205,208,.24), transparent 11%),
+      linear-gradient(135deg, #1A365D 0%, #2A3E5E 52%, #4B3A35 100%);
+  }
+  .cover h1 { color: #FFFFFF; font-size: clamp(1.9rem, 7vw, 4.4rem); line-height: 1.1; overflow-wrap: anywhere; }
+  .cover .sub { margin-top: 18px; font-size: 0.82rem; font-weight: 400; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255,255,255,.82); }
+  .cover .tag { margin-top: 22px; max-width: 30em; font-size: 1.05rem; color: rgba(255,255,255,.9); }
+  .cover .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+  .cover .btn { background: #F7FAFC; color: #1A365D; border-color: #F7FAFC; }
+  .cover .btn.ghost { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,.55); }
+
+  /* rows: label column + content column */
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 48px; padding-block: 64px; border-bottom: 1px solid var(--line); }
+  .row:last-of-type { border-bottom: 0; }
+  .lab .num { font-family: var(--font-body); font-weight: 600; color: var(--ink); font-size: 1rem; }
+  .lab .num::after { content: ""; display: block; width: 32px; height: 3px; background: var(--mark); margin-top: 10px; }
+  .lab .desc { margin-top: 14px; font-size: 0.88rem; color: var(--muted); max-width: 18em; }
+  .main { min-width: 0; }
+  .main > h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: 28px; max-width: 22em; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; min-width: 0; }
+  .card .label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .card h3 { font-size: 1.1rem; }
+  .card p { font-size: 0.93rem; color: var(--text); flex: 1; }
+  .card .btn { align-self: flex-start; margin-top: 8px; }
+  .card.peach { background: var(--tint1); border-color: transparent; }
+  .card.pink { background: var(--tint2); border-color: transparent; }
+  .card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .card.wide > div { flex: 1 1 280px; min-width: 0; display: grid; gap: 8px; }
+  .card.wide .btn { margin-top: 0; }
+
+  .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; max-width: 560px; }
+  .sheet-top { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+  .sheet-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; min-width: 340px; }
+  th, td { padding: 10px 18px; text-align: right; border-bottom: 1px solid var(--line); color: var(--text); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.neg { color: var(--muted); }
+  tr.total td { font-weight: 600; background: var(--tint1); color: var(--ink); }
+  tr.total td.pos { color: var(--good); }
+  .sheet-note { padding: 10px 18px; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; border-top: 1.5px solid var(--ink); padding-top: 16px; }
+  .steps li::before { content: "Passo " counter(s); display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .steps h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .steps p { font-size: 0.93rem; }
+
+  .quote { font-family: var(--font-display); color: var(--ink); font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.35; max-width: 20em; margin-bottom: 24px; text-wrap: balance; }
+  .body { display: grid; gap: 14px; max-width: 36em; }
+
+  .values { margin-top: 56px; text-align: center; }
+  .values .label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .values .motto { margin: 10px auto 28px; max-width: 24em; font-family: var(--font-display); color: var(--ink); font-size: clamp(1.2rem, 2.6vw, 1.6rem); line-height: 1.35; text-wrap: balance; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 640px; margin: 0 auto; }
+  .tile { border-radius: 18px; padding: 24px; text-align: left; }
+  .tile.t1 { background: var(--tint1); }
+  .tile.t2 { background: var(--tint2); }
+  .tile .label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+  .tile ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 4px; text-align: center; color: var(--ink); font-size: 0.98rem; }
+
+  .contact { border-radius: 22px; padding: 44px clamp(20px, 4vw, 52px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; color: #FFFFFF; background: linear-gradient(135deg, #1A365D 0%, #2A3E5E 60%, #4B3A35 100%); }
+  .contact h2 { color: #FFFFFF; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+  .contact p { margin-top: 8px; color: rgba(255,255,255,.85); max-width: 30em; }
+  .contact .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact .btn { background: #F7FAFC; color: #1A365D; border-color: #F7FAFC; }
+  .contact .btn.ghost { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,.55); }
+
+  footer { padding-block: 32px 40px; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  @media (max-width: 820px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 44px; }
+    .lab .desc { max-width: none; }
+    .cover { min-height: 380px; padding-block: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="FrancyDigitalHouse, torna in alto">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 4 17v20h32V17z" fill="var(--accent)"/><rect x="13" y="19" width="14" height="16" rx="2" fill="var(--surface)"/><path d="M16 23h8M16 27h8M16 31h5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
+      FrancyDigitalHouse
+    </a>
+    <nav aria-label="Principale">
+      <a href="#prodotti">Prodotti</a>
+      <a href="#libri">Libri</a>
+      <a href="#esempio">Un esempio</a>
+      <a href="#come-funziona">Come funziona</a>
+      <a href="#chi-sono">Chi sono</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="cover">
+      <h1>FrancyDigitalHouse</h1>
+      <p class="sub">Prodotti digitali e libri</p>
+      <p class="tag">Strumenti semplici da scaricare subito, per mettere ordine nelle cose che contano.</p>
+      <div class="cta">
+        <a class="btn" href="https://payhip.com/FrancyDigitalHouse" target="_blank" rel="noopener">Vai al negozio</a>
+        <a class="btn ghost" href="#prodotti">Guarda i prodotti</a>
+      </div>
+    </div>
+
+    <section class="row" id="prodotti">
+      <div class="lab">
+        <p class="num">01 Prodotti</p>
+        <p class="desc">Fogli di calcolo, kit e guide pratiche, da scaricare subito.</p>
+      </div>
+      <div class="main">
+        <h2>Cosa trovi nel negozio</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="label">Guida PDF · gratis</span>
+            <h3>Il Kit del Primo Risparmio</h3>
+            <p>10 piccoli passi e una sfida di 30 giorni per iniziare a mettere da parte qualcosa.</p>
+            <a class="btn small" href="https://payhip.com/b/cxm9j" target="_blank" rel="noopener">Scarica gratis</a>
+          </article>
+          <article class="card">
+            <span class="label">Guida PDF · gratis · novità</span>
+            <h3>Il Margine Reale</h3>
+            <p>Posso permettermi di vivere da solo/a? Il test dei 15 minuti: una formula, un semaforo e tre esempi svolti.</p>
+            <a class="btn small" href="https://payhip.com/b/uK1ri" target="_blank" rel="noopener">Scarica gratis</a>
+          </article>
+          <article class="card">
+            <span class="label">Guida PDF · novità</span>
+            <h3>Il Cuscinetto</h3>
+            <p>Quanti mesi reggi senza stipendio? Il fondo imprevisti per chi ha un solo reddito, con piano a tappe e regola d'uso.</p>
+            <a class="btn small" href="https://payhip.com/b/6gL9c" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+          <article class="card">
+            <span class="label">Foglio di calcolo</span>
+            <h3>Budget mensile di famiglia</h3>
+            <p>Tieni sotto controllo entrate e spese del mese con un foglio già pronto, per Excel e Google Sheets.</p>
+            <a class="btn small" href="https://payhip.com/b/73QzO" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+          <article class="card">
+            <span class="label">Foglio di calcolo</span>
+            <h3>Budget annuale 2027</h3>
+            <p>Pianifica l'intero anno e vedi in anticipo dove puoi risparmiare.</p>
+            <a class="btn small" href="https://payhip.com/b/16OA0" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+          <article class="card">
+            <span class="label">Foglio di calcolo</span>
+            <h3>Piano di rimborso dei debiti</h3>
+            <p>Scegli da quale debito partire e scopri quando sarai a zero.</p>
+            <a class="btn small" href="https://payhip.com/b/FT15j" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+          <article class="card">
+            <span class="label">Foglio Excel</span>
+            <h3>Menu settimanale e lista della spesa</h3>
+            <p>Pianifica 4 settimane di pasti, calcola la spesa e resta nel budget.</p>
+            <a class="btn small" href="https://payhip.com/b/pkfge" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+          <article class="card">
+            <span class="label">Planner e foglio di calcolo</span>
+            <h3>Natale Senza Stress</h3>
+            <p>Planner stampabile e foglio Excel o Google Sheets per budget, regali e Black Friday.</p>
+            <a class="btn small" href="https://payhip.com/b/w6RcN" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+          <article class="card">
+            <span class="label">Guida e kit</span>
+            <h3>Lo Scudo Anti-Truffa</h3>
+            <p>Guida, kit in Notion e Semaforo Anti-Truffa per riconoscere i raggiri e sapere cosa fare nelle prime 24 ore.</p>
+            <a class="btn small" href="https://payhip.com/b/KDtqr" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+          <article class="card">
+            <span class="label">Guida PDF · in italiano</span>
+            <h3>Claude cerca lavoro</h3>
+            <p>Guida pratica non ufficiale per CV, lettere, LinkedIn e colloqui con l'AI. 15 capitoli e 36 richieste pronte.</p>
+            <a class="btn small" href="https://payhip.com/b/8rs1i" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+          <article class="card peach">
+            <span class="label">Bundle</span>
+            <h3>Bundle finanze di famiglia</h3>
+            <p>Budget mensile, budget annuale 2027 e piano di rimborso dei debiti insieme, a un prezzo scontato.</p>
+            <a class="btn small" href="https://payhip.com/b/4DuIV" target="_blank" rel="noopener">Vedi il bundle</a>
+          </article>
+          <article class="card pink wide">
+            <div>
+              <span class="label">Kit pratico</span>
+              <h3>Cosa fare dopo un decesso: conti, carte e titoli</h3>
+              <p>Una guida ordinata per sapere da dove cominciare con banche, carte e titoli quando perdi una persona cara.</p>
+            </div>
+            <a class="btn" href="https://payhip.com/FrancyDigitalHouse" target="_blank" rel="noopener">Vedi nel negozio</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="libri">
+      <div class="lab">
+        <p class="num">02 Libri</p>
+        <p class="desc">Workbook, narrativa e guide, in formato eBook e cartaceo.</p>
+      </div>
+      <div class="main">
+        <h2>I miei libri</h2>
+        <div class="grid">
+          <article class="card">
+            <span class="label">Workbook · in inglese</span>
+            <h3>The 30-Day Somatic Reset</h3>
+            <p>Un workbook di benessere somatico da seguire per 30 giorni, pensato per donne dai 25 ai 55 anni. Disponibile come eBook Kindle e paperback.</p>
+            <a class="btn small" href="https://www.amazon.com/dp/B0HNM7MV2K" target="_blank" rel="noopener">Acquista su Amazon</a>
+          </article>
+          <article class="card">
+            <span class="label">Thriller · in inglese</span>
+            <h3>The Shadow Archive</h3>
+            <p>Un thriller psicologico, in formato eBook.</p>
+            <a class="btn small" href="https://www.amazon.com/dp/B0HQ8G3FM3" target="_blank" rel="noopener">Acquista su Amazon</a>
+          </article>
+          <article class="card">
+            <span class="label">Legal thriller · in inglese</span>
+            <h3>The Last Witness</h3>
+            <p>Un legal thriller di vendetta, segreti e una bugia lunga cinquant'anni.</p>
+            <a class="btn small" href="https://www.amazon.com/dp/B0HQPGR4BQ" target="_blank" rel="noopener">Acquista su Amazon</a>
+          </article>
+          <article class="card">
+            <span class="label">Puzzle book · in inglese</span>
+            <h3>The Thistlewick Casebook</h3>
+            <p>Murder Mystery Word Search: 5 casi investigativi collegati e 60 puzzle di parole nascoste per scoprire l'assassino. Soluzioni incluse.</p>
+            <a class="btn small" href="https://www.amazon.com/dp/B0HP78ZYD9" target="_blank" rel="noopener">Acquista su Amazon</a>
+          </article>
+          <article class="card peach">
+            <span class="label">Guida · in italiano</span>
+            <h3>Claude Spiegato Semplice</h3>
+            <p>Una guida in italiano per usare Claude, spiegata in modo semplice.</p>
+          </article>
+          <article class="card pink wide">
+            <div>
+              <span class="label">In preparazione</span>
+              <h3>Libri da colorare a caratteri grandi</h3>
+              <p>Libri da colorare a caratteri grandi, pensati per i senior.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="esempio">
+      <div class="lab">
+        <p class="num">03 Un esempio</p>
+        <p class="desc">Un'occhiata a come sono fatti i fogli, con cifre inventate.</p>
+      </div>
+      <div class="main">
+        <h2>Previsto e reale, mese per mese</h2>
+        <div class="sheet" role="img" aria-label="Esempio di foglio budget mensile con entrate, spese e saldo">
+          <div class="sheet-top"><span>Budget mensile</span><span>novembre</span></div>
+          <div class="sheet-scroll">
+            <table>
+              <thead><tr><th>Voce</th><th>Previsto</th><th>Reale</th></tr></thead>
+              <tbody>
+                <tr><td>Stipendio</td><td>1.850,00 €</td><td>1.850,00 €</td></tr>
+                <tr><td>Affitto o mutuo</td><td class="neg">− 620,00 €</td><td class="neg">− 620,00 €</td></tr>
+                <tr><td>Spesa alimentare</td><td class="neg">− 380,00 €</td><td class="neg">− 402,50 €</td></tr>
+                <tr><td>Bollette</td><td class="neg">− 190,00 €</td><td class="neg">− 176,20 €</td></tr>
+                <tr class="total"><td>Saldo del mese</td><td class="pos">660,00 €</td><td class="pos">651,30 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sheet-note">Cifre di esempio per mostrare come è fatto il foglio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row" id="come-funziona">
+      <div class="lab">
+        <p class="num">04 Come funziona</p>
+        <p class="desc">Dal negozio al tuo computer in pochi minuti.</p>
+      </div>
+      <div class="main">
+        <ol class="steps">
+          <li><h3>Scegli il prodotto</h3><p>Apri il negozio e scegli lo strumento che ti serve.</p></li>
+          <li><h3>Paga online</h3><p>Il pagamento passa dal negozio Payhip, collegato a Stripe.</p></li>
+          <li><h3>Scarica e usa</h3><p>Ricevi il file subito e lo apri sul tuo computer o sul telefono.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="row" id="chi-sono">
+      <div class="lab">
+        <p class="num">05 Chi sono</p>
+        <p class="desc">Chi c'è dietro il negozio e come lavora.</p>
+      </div>
+      <div class="main">
+        <p class="quote">Rendere più facili le cose che sembrano complicate.</p>
+        <div class="body">
+          <p>Mi chiamo Francesco e creo prodotti digitali partendo da un problema concreto, spiegato con parole semplici e costruito per essere usato subito, senza corsi né competenze particolari.</p>
+          <p>Il negozio è appena partito e la gamma crescerà: se ti serve uno strumento che non c'è ancora, scrivimi.</p>
+        </div>
+
+        <div class="values">
+          <p class="label">Valori</p>
+          <p class="motto">Chiarezza, semplicità, praticità, fiducia</p>
+          <div class="pair">
+            <div class="tile t1">
+              <span class="label">Cosa trovi</span>
+              <ul><li>Fogli di calcolo</li><li>Kit pratici</li><li>Bundle</li><li>Download immediato</li></ul>
+            </div>
+            <div class="tile t2">
+              <span class="label">Il mio stile</span>
+              <ul><li>Semplice</li><li>Chiaro</li><li>Pratico</li><li>Alla mano</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contatti" style="padding-block: 56px 16px">
+      <div class="contact">
+        <div>
+          <h2>Domande o richieste?</h2>
+          <p>Scrivimi a <a href="mailto:francesco.sa333@gmail.com">francesco.sa333@gmail.com</a> o sui social: rispondo volentieri e leggo ogni idea per i prossimi prodotti.</p>
+        </div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/francy.digitalhouse" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn ghost" href="https://www.tiktok.com/@francydigital.ai" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 FrancyDigitalHouse</span>
+    <span>Prodotti digitali per facilitare la vita delle persone</span>
+    <span>Alcuni link possono essere di affiliazione: se acquisti, posso ricevere una commissione senza costi extra per te.</span>
+    <span><a href='/privacy'>Privacy e affiliazioni</a> · <a href="mailto:francesco.sa333@gmail.com">francesco.sa333@gmail.com</a></span>
+  </footer>
+</div>
+</body>
+</html>
