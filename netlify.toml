@@ -1,0 +1,3 @@
+# Sito statico: Netlify pubblica i file nella radice, senza comando di build.
+[build]
+  publish = "."
