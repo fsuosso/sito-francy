@@ -114,7 +114,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 .lab .num::after { content: ""; display: block; width: 32px; height: 3px; background: var(--mark); margin-top: 10px; }
 .lab .desc { margin-top: 14px; font-size: 0.88rem; color: var(--muted); max-width: 18em; }
 .main { min-width: 0; }
-.main > h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: 28px; max-width: 22em; }
+.main > h1, .main > h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: 28px; max-width: 22em; }
 .section-kicker { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
@@ -122,6 +122,12 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
   display: flex; flex-direction: column; gap: 10px; background: var(--surface);
   border: 1px solid var(--line); border-radius: 18px; padding: 24px; min-width: 0;
 }
+.card-cover {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--tint1); border-radius: 12px; overflow: hidden;
+  aspect-ratio: 1 / 1; padding: 10px;
+}
+.card-cover img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .card .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .card .label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .card h3 { font-size: 1.1rem; }
@@ -147,6 +153,38 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 }
 .price:empty { display: none; }
 .price.free { background: transparent; color: var(--good); border: 1px solid var(--good); }
+.price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.price-row s { color: var(--muted); font-weight: 600; font-size: 0.88rem; }
+.save-note { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+.pick-badge {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+.trust-bar { padding: 22px 0 8px; }
+.trust-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.trust-pill {
+  display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+  font-size: 0.86rem; font-weight: 600;
+}
+.trust-note { margin-top: 12px; max-width: 52em; color: var(--muted); font-size: 0.95rem; }
+
+.band { padding-block: 36px 8px; }
+.band h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 18px; }
+.savings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.fit-card { border-radius: 18px; padding: 22px; background: var(--surface); border: 1px solid var(--line); }
+.fit-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.fit-card.yes { background: var(--tint1); border-color: transparent; }
+.fit-card.no { background: var(--tint2); border-color: transparent; }
+
+.product-cover {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--tint1); border-radius: 16px; padding: 12px; min-height: 220px;
+}
+.product-cover img { width: 100%; max-height: 320px; object-fit: contain; display: block; }
 
 /* filtri catalogo */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
@@ -294,6 +332,7 @@ footer a { color: var(--ink); }
   .cover { min-height: 0; padding-block: 40px; }
   .hero-picks { grid-template-columns: minmax(0, 1fr); }
   .product-hero { grid-template-columns: minmax(0, 1fr); }
+  .savings-grid, .fit-grid { grid-template-columns: minmax(0, 1fr); }
   .row.books { margin-inline: 0; }
 }
 
