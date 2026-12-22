@@ -98,7 +98,14 @@ nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
 .hero-pick:hover { background: rgba(255,250,246,.18); }
 .hero-pick .label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.72); }
 .hero-pick strong { font-family: var(--font-display); font-size: 0.98rem; line-height: 1.3; color: #FFFFFF; }
-.hero-pick .price { color: #F3C48F; font-weight: 600; font-size: 0.92rem; }
+.hero-pick .price {
+  align-self: flex-start;
+  color: #1A365D;
+  background: #FDF1E8;
+  border: 1px solid #F3C48F;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
 
 /* rows: label column + content column */
 .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 48px; padding-block: 64px; border-bottom: 1px solid var(--line); }
@@ -226,8 +233,20 @@ footer a { color: var(--ink); }
 .page-main h2 { font-size: 1.2rem; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
 .page-main p, .page-main li { overflow-wrap: anywhere; }
 .page-main a { color: var(--ink); }
-.page-main a.btn { color: var(--accent-ink); }
-.page-main a.btn.ghost { color: var(--ink); }
+.page-main a.btn,
+.payhip-cta a.btn,
+.related-links a.btn {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.page-main a.btn.ghost,
+.payhip-cta a.btn.ghost,
+.related-links a.btn.ghost {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--line);
+}
 .page-main ul { padding-left: 1.2em; }
 .back-home { margin-bottom: 18px; }
 .not-found {
