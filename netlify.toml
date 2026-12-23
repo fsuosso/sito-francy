@@ -9,4 +9,4 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; img-src 'self' data: https://pe56d.s3.amazonaws.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; form-action 'self' https://payhip.com; frame-ancestors 'self'; frame-src 'self' https://payhip.com; img-src 'self' data: https://pe56d.s3.amazonaws.com https://payhip.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://payhip.com; script-src 'self' 'unsafe-inline' https://payhip.com; connect-src 'self' https://payhip.com; manifest-src 'self'"
