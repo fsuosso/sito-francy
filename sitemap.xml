@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://francydigitalhouse.store/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://francydigitalhouse.store/privacy</loc>
@@ -22,6 +22,10 @@
   </url>
   <url>
     <loc>https://francydigitalhouse.store/libri</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://francydigitalhouse.store/ai-insegnanti</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
