@@ -518,3 +518,87 @@ footer a { color: var(--accent-text); }
   .btn:hover, .card:hover { transform: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Articoli SEO/AEO */
+.article-page { padding-block: 12px 48px; }
+.article-wrap { max-width: 760px; margin: 0 auto; min-width: 0; }
+.article-kicker { margin-bottom: 10px; }
+.article-wrap h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); margin-bottom: 18px; }
+.article-summary-box {
+  background: var(--soft); border: 1px solid var(--soft-line); border-left: 4px solid var(--accent);
+  border-radius: 16px; padding: 16px 18px; margin: 0 0 22px; color: var(--ink);
+}
+.article-summary-box p { color: var(--text); }
+.article-summary-box strong { color: var(--ink); }
+.article-body { display: grid; gap: 14px; min-width: 0; }
+.article-body h2 { font-size: 1.28rem; margin-top: 22px; }
+.article-body h3 { font-size: 1.08rem; margin-top: 8px; }
+.article-body p, .article-body li { overflow-wrap: anywhere; color: var(--text); }
+.article-body a { color: var(--accent-text); font-weight: 600; }
+.article-body code { font-size: 0.92em; color: var(--ink); }
+.article-related { margin-top: 18px; }
+.article-related a { color: var(--accent-text); font-weight: 600; }
+.article-body ul, .article-body ol { padding-left: 1.25em; display: grid; gap: 8px; margin: 0; }
+.article-note { font-size: 0.92rem; color: var(--muted); }
+.article-table-wrap {
+  overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+}
+.article-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.92rem; }
+.article-table th, .article-table td {
+  padding: 10px 12px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line); color: var(--text); overflow-wrap: anywhere;
+}
+.article-table thead th {
+  background: var(--bg-alt); color: var(--ink); font-size: 0.8rem;
+  letter-spacing: 0.02em; text-transform: none; font-weight: 700;
+}
+.article-table tbody tr:last-child td { border-bottom: 0; }
+.article-prompt-box {
+  background: var(--bg-alt); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; overflow-x: auto; max-width: 100%;
+}
+.article-prompt-box pre {
+  margin: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem; line-height: 1.55; color: var(--ink);
+}
+.article-cta-box {
+  display: grid; gap: 12px; padding: 20px; border-radius: 20px;
+  background: var(--coral-soft); border: 1px solid #FECDD3; margin-block: 8px;
+}
+.article-cta-box.indigo { background: var(--soft); border-color: var(--soft-line); }
+.article-cta-box h2 { margin: 0; padding: 0; border: 0; font-size: 1.2rem; }
+.article-cta-box p { max-width: 42em; color: var(--text); }
+.article-cta-box .payhip-cta { margin-top: 4px; }
+.article-cta-box a.btn.payhip-buy-button,
+.article-body a.btn.payhip-buy-button {
+  color: var(--cta-ink); background: var(--cta); border-color: var(--cta); font-weight: 700;
+}
+.article-cta-box a.btn:not(.payhip-buy-button),
+.article-body a.btn:not(.payhip-buy-button) {
+  color: var(--accent-ink); background: var(--accent); border-color: var(--accent); font-weight: 700;
+}
+.article-cta-box a.btn.ghost,
+.article-body a.btn.ghost {
+  color: var(--soft-ink); background: var(--surface); border-color: var(--soft-line);
+}
+.article-page .faq-list { margin-top: 4px; }
+.article-related { margin-top: 8px; }
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.guide-card {
+  display: grid; gap: 8px; padding: 16px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line); min-width: 0;
+}
+.guide-card h3 { font-size: 1.02rem; }
+.guide-card h3 a { text-decoration: none; color: var(--ink); }
+.guide-card h3 a:hover { text-decoration: underline; }
+.guide-card p { font-size: 0.9rem; color: var(--text); }
+.guide-card .btn { justify-self: start; margin-top: 4px; }
+#guide { scroll-margin-top: 84px; }
+@media (max-width: 800px) {
+  .guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  header.bar nav { gap: 4px 12px; font-size: 0.86rem; }
+}
