@@ -4,8 +4,8 @@
   "description": "Prodotti digitali e libri di FrancyDigitalHouse",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FDF1E8",
-  "theme_color": "#1A365D",
+  "background_color": "#FFFFFF",
+  "theme_color": "#4F46E5",
   "lang": "it",
   "icons": [
     {
